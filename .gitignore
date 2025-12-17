@@ -1,0 +1,20 @@
+# training artifacts
+checkpoints/
+outputs/
+report/results/*.log
+report/results/*.txt
+report/results/*.tsv
+report/results/*.pdf
+
+# model weights / large files
+*.pt
+*.pth
+*.bin
+*.ckpt
+
+# python cache
+__pycache__/
+*.pyc
+
+# editor / system
+.DS_Store

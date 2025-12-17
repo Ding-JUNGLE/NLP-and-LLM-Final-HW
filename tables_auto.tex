@@ -1,0 +1,81 @@
+% Auto-generated tables from report/results. Do not edit by hand.
+\begin{table}[H]
+\centering
+\caption{Best runs by model family (from report/results/*\_bleu.txt).}
+\label{tab:best_auto}
+\begin{tabular}{l l r r r l l}
+\toprule
+Family & Exp ID & BLEU & BP & Ratio & hyp/ref & Time (wall) \\
+\midrule
+T5 & t5\_small\_10k\_e3\_1217\_141643\_beam4\_lp1.2\_min10 & 0.60 & 0.784 & 0.804 & 5582/6940 & -- \\
+RNN & rnn\_general\_tf1\_e5\_b64 & 0.50 & 0.895 & 0.900 & 6247/6940 & 1:40.11 \\
+Transformer & tr\_base\_10k\_e5\_b64\_1217\_141643 & 0.32 & 1.000 & 1.402 & 9728/6940 & 0:32.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{RNN runs (sorted by BLEU). Max RSS is CPU RAM from /usr/bin/time -v.}
+\label{tab:rnn_auto}
+\begin{tabular}{l r r r l l r}
+\toprule
+Exp ID & BLEU & BP & Ratio & hyp/ref & Time & MaxRSS(MB) \\
+\midrule
+rnn\_general\_tf1\_e5\_b64 & 0.50 & 0.895 & 0.900 & 6247/6940 & 1:40.11 & 1584 \\
+rnn\_additive\_tf1\_e5\_b64\_beam5 & 0.38 & 1.000 & 1.329 & 9223/6940 & -- & -- \\
+rnn\_additive\_tf1\_e5\_b64 & 0.33 & 1.000 & 1.328 & 9216/6940 & 1:56.60 & 1600 \\
+rnn\_additive\_tf1\_e5\_b64\_greedy & 0.33 & 1.000 & 1.328 & 9216/6940 & -- & -- \\
+rnn\_dot\_tf1\_e5\_b64 & 0.27 & 1.000 & 1.149 & 7974/6940 & 1:35.32 & 1581 \\
+rnn\_additive\_fr\_e5\_b64 & 0.10 & 1.000 & 1.168 & 8105/6940 & 1:52.25 & 1610 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Transformer runs found in report/results/*\_bleu.txt (sorted by BLEU).}
+\label{tab:tr_auto}
+\begin{tabular}{l r r r l l}
+\toprule
+Exp ID & BLEU & BP & Ratio & hyp/ref & Time \\
+\midrule
+tr\_base\_10k\_e5\_b64\_1217\_141643 & 0.32 & 1.000 & 1.402 & 9728/6940 & 0:32.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Transformer ablations (from bleu\_all\_outputs.tsv).}
+\label{tab:tr_ablation_tsv}
+\begin{tabular}{l r r r l}
+\toprule
+Output file & BLEU & BP & Ratio & hyp/ref \\
+\midrule
+transformer\_abs\_ln\_greedy\_test.txt & 0.26 & 1.000 & 1.291 & 8963/6940 \\
+transformer\_abs\_ln\_fixlr\_greedy\_test.txt & 0.37 & 1.000 & 1.215 & 8435/6940 \\
+tc\_abs\_ln\_greedy\_test.txt & 0.33 & 1.000 & 1.137 & 7888/6940 \\
+tc\_abs\_rms\_greedy\_test.txt & 0.36 & 1.000 & 1.089 & 7560/6940 \\
+tc\_rel\_ln\_greedy\_test.txt & 0.29 & 1.000 & 1.422 & 9872/6940 \\
+tc\_rel\_rms\_greedy\_test.txt & 0.39 & 1.000 & 1.069 & 7418/6940 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{T5 decoding ablation for v2 (beam=4): BLEU (ratio), from bleu\_all\_outputs.tsv.}
+\label{tab:t5_decode_auto}
+\begin{tabular}{c c c c }
+\toprule
+len\_penalty & min=1 & min=5 & min=10 \\
+\midrule
+0.6 & 0.92 (0.661) & 0.92 (0.661) & 0.93 (0.673) \\
+0.8 & 0.96 (0.698) & 0.96 (0.698) & 0.97 (0.710) \\
+1.0 & 1.01 (0.761) & 1.01 (0.761) & 1.01 (0.771) \\
+1.2 & 1.03 (0.799) & 1.03 (0.799) & 1.04 (0.807) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
